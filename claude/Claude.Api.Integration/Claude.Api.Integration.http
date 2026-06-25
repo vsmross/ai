@@ -1,0 +1,6 @@
+@Claude.Api.Integration_HostAddress = http://localhost:5051
+
+GET {{Claude.Api.Integration_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
