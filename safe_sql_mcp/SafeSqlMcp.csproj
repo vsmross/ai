@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SafeSqlMcp</RootNamespace>
+    <AssemblyName>SafeSqlMcp</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Official MCP SDK for .NET -->
+    <PackageReference Include="ModelContextProtocol" Version="0.2.0-preview.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.0" />
+
+    <!-- SQL Server data access -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.2.2" />
+
+    <!-- T-SQL parser - same engine used by SSMS, lets us build a real AST -->
+    <PackageReference Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="161.9067.0" />
+  </ItemGroup>
+
+</Project>
