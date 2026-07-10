@@ -1,0 +1,29 @@
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+WORKDIR /app
+EXPOSE 8080
+
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+# Copy project files first (layer cache — only rebuilds when .csproj changes)
+COPY SpendAnalyzer.Core/SpendAnalyzer.Core.csproj SpendAnalyzer.Core/
+COPY SpendAnalyzer.Api/SpendAnalyzer.Api.csproj   SpendAnalyzer.Api/
+RUN dotnet restore SpendAnalyzer.Api/SpendAnalyzer.Api.csproj
+
+# Copy source and build
+COPY SpendAnalyzer.Core/ SpendAnalyzer.Core/
+COPY SpendAnalyzer.Api/  SpendAnalyzer.Api/
+RUN dotnet build SpendAnalyzer.Api/SpendAnalyzer.Api.csproj -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish SpendAnalyzer.Api/SpendAnalyzer.Api.csproj -c Release -o /app/publish
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+
+# Run as non-root for security
+RUN adduser --disabled-password --gecos "" appuser && chown -R appuser /app
+USER appuser
+
+ENTRYPOINT ["dotnet", "SpendAnalyzer.Api.dll"]

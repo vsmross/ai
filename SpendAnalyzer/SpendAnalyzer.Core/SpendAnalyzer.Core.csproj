@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SpendAnalyzer.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- AWS SDK -->
+    <PackageReference Include="AWSSDK.S3" Version="3.7.305.6" />
+    <PackageReference Include="AWSSDK.SQS" Version="3.7.300.78" />
+    <PackageReference Include="AWSSDK.DynamoDBv2" Version="3.7.305.4" />
+    <PackageReference Include="AWSSDK.SimpleEmail" Version="3.7.300.77" />
+    <PackageReference Include="AWSSDK.Extensions.NETCore.Setup" Version="3.7.300.0" />
+
+    <!-- HTTP client for Anthropic API -->
+    <PackageReference Include="Microsoft.Extensions.Http" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.4" />
+  </ItemGroup>
+
+</Project>
